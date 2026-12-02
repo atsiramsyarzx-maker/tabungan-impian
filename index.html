@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tabungan Impian</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Tabungan Impian</h1>
+  <p class="sub">Catat barang yang ingin kamu beli, lalu isi tabungannya sedikit demi sedikit setiap hari sampai tercapai.</p>
+  <div class="row" style="margin-bottom:20px"><button class="btn" id="openForm">+ Catatan baru</button></div>
+
+  <form class="panel form hide" id="form">
+    <label>Nama barang
+      <input type="text" id="name" placeholder="Contoh: Sepatu lari" required maxlength="60">
+    </label>
+    <label>Harga yang ingin dicapai (Rp)
+      <input type="text" id="target" inputmode="numeric" placeholder="1.500.000" required>
+    </label>
+    <label>Gambar barang
+      <span class="drop" id="drop"><img id="prev" alt="Pratinjau gambar"><span id="dropTxt">Ketuk untuk memilih gambar</span></span>
+      <input type="file" id="file" accept="image/*" class="hide">
+    </label>
+    <div class="row"><button class="btn" type="submit">Simpan catatan</button><button class="btn ghost" type="button" id="cancel">Batal</button></div>
+  </form>
+
+  <div id="list"></div>
+</main>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="congrats" class="hide" role="dialog" aria-modal="true" aria-labelledby="cgTitle">
+  <div class="cg-box">
+    <div class="cg-emoji" aria-hidden="true">🎉</div>
+    <h2 id="cgTitle">Selamat!</h2>
+    <p id="cgText"></p>
+    <button class="btn gold" id="cgClose">Yeay, tutup</button>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
